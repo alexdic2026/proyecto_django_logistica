@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Eliminar Recepción</title>
+
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+rel="stylesheet">
+
+</head>
+
+
+<body class="container mt-4">
+
+
+<div class="card">
+
+
+<div class="card-body">
+
+
+<h3 class="text-danger">
+
+Confirmar eliminación
+
+</h3>
+
+
+<p>
+
+¿Está seguro que desea eliminar esta recepción?
+
+</p>
+
+
+<div class="alert alert-warning">
+
+
+<strong>Producto:</strong>
+{{ recepcion.producto }}
+
+<br>
+
+
+<strong>Peso:</strong>
+{{ recepcion.peso_kg }} kg
+
+
+<br>
+
+
+<strong>Cantidad:</strong>
+{{ recepcion.cantidad_bultos }}
+
+</div>
+
+
+
+<form method="POST">
+
+
+{% csrf_token %}
+
+
+<button type="submit"
+class="btn btn-danger">
+
+Sí, eliminar
+
+</button>
+
+
+
+<a href="{% url 'lista_recepciones' %}"
+class="btn btn-secondary">
+
+Cancelar
+
+</a>
+
+
+
+</form>
+
+
+</div>
+
+
+</div>
+
+
+</body>
+
+
+</html>
